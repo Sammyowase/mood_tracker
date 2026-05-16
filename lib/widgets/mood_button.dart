@@ -32,17 +32,6 @@ class _MoodButtonState extends State<MoodButton> {
     }
   }
 
-  Color get _accentColor {
-    switch (widget.mood) {
-      case MoodType.happy:
-        return AppConstants.happyAccent;
-      case MoodType.neutral:
-        return AppConstants.neutralAccent;
-      case MoodType.sad:
-        return AppConstants.sadAccent;
-    }
-  }
-
   String get _moodLabel {
     switch (widget.mood) {
       case MoodType.happy:
@@ -51,17 +40,6 @@ class _MoodButtonState extends State<MoodButton> {
         return 'Neutral';
       case MoodType.sad:
         return 'Sad';
-    }
-  }
-
-  String get _moodEmoji {
-    switch (widget.mood) {
-      case MoodType.happy:
-        return '✨';
-      case MoodType.neutral:
-        return '😌';
-      case MoodType.sad:
-        return '💙';
     }
   }
 
@@ -99,7 +77,7 @@ class _MoodButtonState extends State<MoodButton> {
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                   colors: _isHovered
-                      ? [_moodColor.withOpacity(0.2), _accentColor.withOpacity(0.15)]
+                      ? [_moodColor.withOpacity(0.15), _moodColor.withOpacity(0.05)]
                       : [AppConstants.surfaceWhite, AppConstants.surfaceWhite],
                 ),
                 borderRadius: BorderRadius.circular(24),
@@ -133,11 +111,6 @@ class _MoodButtonState extends State<MoodButton> {
                       fontWeight: FontWeight.bold,
                       color: _isHovered ? _moodColor : AppConstants.textPrimary,
                     ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    _moodEmoji,
-                    style: TextStyle(fontSize: emojiSize),
                   ),
                 ],
               ),

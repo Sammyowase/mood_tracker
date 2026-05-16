@@ -15,9 +15,9 @@ class HomeScreen extends StatelessWidget {
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              const Color(0xFFFFF6E9),
-              const Color(0xFFE8F5FF),
-              const Color(0xFFF0E7FF),
+              AppConstants.background,
+              AppConstants.lightBlue,
+              const Color(0xFFD6EDFF),
             ],
             stops: const [0.0, 0.5, 1.0],
           ),

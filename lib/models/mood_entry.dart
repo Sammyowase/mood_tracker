@@ -37,4 +37,18 @@ class MoodEntry {
         return 'Sad';
     }
   }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'mood': mood.index,
+      'timestamp': timestamp.toIso8601String(),
+    };
+  }
+
+  factory MoodEntry.fromJson(Map<String, dynamic> json) {
+    return MoodEntry(
+      mood: MoodType.values[json['mood'] as int],
+      timestamp: DateTime.parse(json['timestamp'] as String),
+    );
+  }
 }

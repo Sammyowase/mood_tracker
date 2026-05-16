@@ -37,20 +37,47 @@
     body {
       margin: 0;
       padding: 0;
-      background: #F8FBFD;
+      background: linear-gradient(135deg, #F8FBFD 0%, #EAF6FD 100%);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
     }
     .loading {
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
       height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      gap: 24px;
+    }
+    .loading-spinner {
+      width: 60px;
+      height: 60px;
+      border: 4px solid #DCEAF3;
+      border-top: 4px solid #0077B7;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    .loading-text {
+      color: #0077B7;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .loading-subtext {
       color: #5B6570;
+      font-size: 14px;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
     }
   </style>
 </head>
 <body>
-  <div class="loading">Loading Mood Tracker...</div>
+  <div class="loading">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">Mood Tracker</div>
+    <div class="loading-subtext">Loading your emotions...</div>
+  </div>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
