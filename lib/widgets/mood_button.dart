@@ -19,6 +19,7 @@ class MoodButton extends StatefulWidget {
 
 class _MoodButtonState extends State<MoodButton> {
   bool _isHovered = false;
+  bool _isPressed = false;
 
   Color get _moodColor {
     switch (widget.mood) {
@@ -28,6 +29,17 @@ class _MoodButtonState extends State<MoodButton> {
         return AppConstants.neutralColor;
       case MoodType.sad:
         return AppConstants.sadColor;
+    }
+  }
+
+  Color get _accentColor {
+    switch (widget.mood) {
+      case MoodType.happy:
+        return AppConstants.happyAccent;
+      case MoodType.neutral:
+        return AppConstants.neutralAccent;
+      case MoodType.sad:
+        return AppConstants.sadAccent;
     }
   }
 
@@ -42,30 +54,53 @@ class _MoodButtonState extends State<MoodButton> {
     }
   }
 
+  String get _moodEmoji {
+    switch (widget.mood) {
+      case MoodType.happy:
+        return '✨';
+      case MoodType.neutral:
+        return '😌';
+      case MoodType.sad:
+        return '💙';
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return MouseRegion(
       onEnter: (_) => setState(() => _isHovered = true),
       onExit: (_) => setState(() => _isHovered = false),
       child: GestureDetector(
+        onTapDown: (_) => setState(() => _isPressed = true),
+        onTapUp: (_) => setState(() => _isPressed = false),
+        onTapCancel: () => setState(() => _isPressed = false),
         onTap: widget.onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
-          padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 24),
+          curve: Curves.easeOut,
+          transform: Matrix4.identity()
+            ..scale(_isPressed ? 0.95 : (_isHovered ? 1.05 : 1.0)),
+          padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 24),
           decoration: BoxDecoration(
-            color: AppConstants.surfaceWhite,
-            borderRadius: BorderRadius.circular(20),
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: _isHovered
+                  ? [_moodColor.withOpacity(0.2), _accentColor.withOpacity(0.15)]
+                  : [AppConstants.surfaceWhite, AppConstants.surfaceWhite],
+            ),
+            borderRadius: BorderRadius.circular(24),
             border: Border.all(
               color: _isHovered ? _moodColor : AppConstants.border,
-              width: 2,
+              width: _isHovered ? 3 : 2,
             ),
             boxShadow: [
               BoxShadow(
                 color: _isHovered
-                    ? _moodColor.withOpacity(0.15)
+                    ? _moodColor.withOpacity(0.3)
                     : Colors.black.withOpacity(0.05),
-                blurRadius: _isHovered ? 16 : 8,
-                offset: const Offset(0, 4),
+                blurRadius: _isHovered ? 20 : 8,
+                offset: Offset(0, _isHovered ? 8 : 4),
               ),
             ],
           ),
@@ -75,16 +110,21 @@ class _MoodButtonState extends State<MoodButton> {
               AnimatedMoodFace(
                 mood: widget.mood,
                 color: _moodColor,
-                size: 64,
+                size: 72,
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 16),
               Text(
                 _moodLabel,
                 style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                  color: AppConstants.textPrimary,
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: _isHovered ? _moodColor : AppConstants.textPrimary,
                 ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                _moodEmoji,
+                style: const TextStyle(fontSize: 20),
               ),
             ],
           ),

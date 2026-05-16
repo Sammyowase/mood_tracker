@@ -12,12 +12,14 @@ class HomeScreen extends StatelessWidget {
       body: Container(
         decoration: BoxDecoration(
           gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
             colors: [
-              AppConstants.background,
-              AppConstants.lightBlue.withOpacity(0.3),
+              const Color(0xFFFFF6E9),
+              const Color(0xFFE8F5FF),
+              const Color(0xFFF0E7FF),
             ],
+            stops: const [0.0, 0.5, 1.0],
           ),
         ),
         child: SafeArea(

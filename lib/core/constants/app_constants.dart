@@ -14,8 +14,11 @@ class AppConstants {
   static const Color textPrimary = Color(0xFF1B1F23);
   static const Color textSecondary = Color(0xFF5B6570);
   
-  // Mood colors
-  static const Color happyColor = Color(0xFF4ECDC4);
-  static const Color neutralColor = Color(0xFF95A5A6);
-  static const Color sadColor = Color(0xFF7B9DB8);
+  // Vibrant mood colors
+  static const Color happyColor = Color(0xFFFFD93D);
+  static const Color happyAccent = Color(0xFFFF6B35);
+  static const Color neutralColor = Color(0xFF6BCB77);
+  static const Color neutralAccent = Color(0xFF4D96A9);
+  static const Color sadColor = Color(0xFF6C5CE7);
+  static const Color sadAccent = Color(0xFFA29BFE);
 }

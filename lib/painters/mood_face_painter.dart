@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'dart:math' as math;
 import '../models/mood_entry.dart';
 
 class MoodFacePainter extends CustomPainter {
@@ -12,118 +13,170 @@ class MoodFacePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    final center = Offset(size.width / 2, size.height / 2);
+    final radius = size.width / 2.2;
+
+    // Draw gradient background circle
+    final bgPaint = Paint()
+      ..shader = RadialGradient(
+        colors: [
+          color.withOpacity(0.15),
+          color.withOpacity(0.05),
+        ],
+      ).createShader(Rect.fromCircle(center: center, radius: radius));
+    canvas.drawCircle(center, radius, bgPaint);
+
+    // Draw face outline with gradient
+    final outlinePaint = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = size.width * 0.05
+      ..strokeCap = StrokeCap.round;
+    canvas.drawCircle(center, radius * 0.85, outlinePaint);
+
+    switch (mood) {
+      case MoodType.happy:
+        _drawHappyFace(canvas, center, radius, color);
+        break;
+      case MoodType.neutral:
+        _drawNeutralFace(canvas, center, radius, color);
+        break;
+      case MoodType.sad:
+        _drawSadFace(canvas, center, radius, color);
+        break;
+    }
+  }
+
+  void _drawHappyFace(Canvas canvas, Offset center, double radius, Color color) {
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.fill;
+
+    // Sparkly eyes
+    final eyeY = center.dy - radius * 0.2;
+    final eyeOffset = radius * 0.3;
+    
+    // Left eye - star shape
+    _drawStar(canvas, Offset(center.dx - eyeOffset, eyeY), radius * 0.15, paint);
+    _drawStar(canvas, Offset(center.dx + eyeOffset, eyeY), radius * 0.15, paint);
+
+    // Big smile with open mouth
+    paint.style = PaintingStyle.stroke;
+    paint.strokeWidth = radius * 0.08;
+    final smileRect = Rect.fromCenter(
+      center: Offset(center.dx, center.dy + radius * 0.15),
+      width: radius * 1.2,
+      height: radius * 0.9,
+    );
+    canvas.drawArc(smileRect, 0.3, 2.5, false, paint);
+
+    // Rosy cheeks
+    paint.style = PaintingStyle.fill;
+    paint.color = color.withOpacity(0.3);
+    canvas.drawCircle(Offset(center.dx - radius * 0.55, center.dy + radius * 0.1), radius * 0.15, paint);
+    canvas.drawCircle(Offset(center.dx + radius * 0.55, center.dy + radius * 0.1), radius * 0.15, paint);
+  }
+
+  void _drawNeutralFace(Canvas canvas, Offset center, double radius, Color color) {
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.fill;
+
+    // Simple dot eyes
+    final eyeY = center.dy - radius * 0.2;
+    final eyeOffset = radius * 0.3;
+    canvas.drawCircle(Offset(center.dx - eyeOffset, eyeY), radius * 0.1, paint);
+    canvas.drawCircle(Offset(center.dx + eyeOffset, eyeY), radius * 0.1, paint);
+
+    // Wavy neutral mouth
+    paint.style = PaintingStyle.stroke;
+    paint.strokeWidth = radius * 0.06;
+    paint.strokeCap = StrokeCap.round;
+    
+    final path = Path();
+    final mouthY = center.dy + radius * 0.25;
+    final mouthWidth = radius * 0.6;
+    path.moveTo(center.dx - mouthWidth / 2, mouthY);
+    path.quadraticBezierTo(
+      center.dx - mouthWidth / 4, mouthY - radius * 0.05,
+      center.dx, mouthY,
+    );
+    path.quadraticBezierTo(
+      center.dx + mouthWidth / 4, mouthY + radius * 0.05,
+      center.dx + mouthWidth / 2, mouthY,
+    );
+    canvas.drawPath(path, paint);
+  }
+
+  void _drawSadFace(Canvas canvas, Offset center, double radius, Color color) {
     final paint = Paint()
       ..color = color
       ..style = PaintingStyle.stroke
-      ..strokeWidth = size.width * 0.04
+      ..strokeWidth = radius * 0.06
       ..strokeCap = StrokeCap.round;
 
-    final center = Offset(size.width / 2, size.height / 2);
-    final radius = size.width / 2.5;
+    // Sad eyes with tears
+    final eyeY = center.dy - radius * 0.2;
+    final eyeOffset = radius * 0.3;
+    
+    // Downturned eyes
+    final leftEyePath = Path();
+    leftEyePath.moveTo(center.dx - eyeOffset - radius * 0.12, eyeY);
+    leftEyePath.quadraticBezierTo(
+      center.dx - eyeOffset, eyeY + radius * 0.08,
+      center.dx - eyeOffset + radius * 0.12, eyeY,
+    );
+    canvas.drawPath(leftEyePath, paint);
 
-    // Draw face circle
-    canvas.drawCircle(center, radius, paint);
+    final rightEyePath = Path();
+    rightEyePath.moveTo(center.dx + eyeOffset - radius * 0.12, eyeY);
+    rightEyePath.quadraticBezierTo(
+      center.dx + eyeOffset, eyeY + radius * 0.08,
+      center.dx + eyeOffset + radius * 0.12, eyeY,
+    );
+    canvas.drawPath(rightEyePath, paint);
 
-    // Draw eyes
-    final eyeY = center.dy - radius * 0.25;
-    final eyeRadius = radius * 0.12;
-    final eyeOffset = radius * 0.35;
-
+    // Tears
     paint.style = PaintingStyle.fill;
-    canvas.drawCircle(Offset(center.dx - eyeOffset, eyeY), eyeRadius, paint);
-    canvas.drawCircle(Offset(center.dx + eyeOffset, eyeY), eyeRadius, paint);
+    paint.color = color.withOpacity(0.4);
+    final tearPath = Path();
+    tearPath.moveTo(center.dx - eyeOffset, eyeY + radius * 0.1);
+    tearPath.quadraticBezierTo(
+      center.dx - eyeOffset - radius * 0.05, eyeY + radius * 0.3,
+      center.dx - eyeOffset, eyeY + radius * 0.4,
+    );
+    tearPath.quadraticBezierTo(
+      center.dx - eyeOffset + radius * 0.05, eyeY + radius * 0.3,
+      center.dx - eyeOffset, eyeY + radius * 0.1,
+    );
+    canvas.drawPath(tearPath, paint);
 
-    // Draw mouth based on mood
+    // Frown
     paint.style = PaintingStyle.stroke;
-    _drawMouth(canvas, center, radius, paint);
-
-    // Draw eyebrows based on mood
-    _drawEyebrows(canvas, center, radius, eyeOffset, paint);
+    paint.color = color;
+    paint.strokeWidth = radius * 0.08;
+    final frownRect = Rect.fromCenter(
+      center: Offset(center.dx, center.dy + radius * 0.6),
+      width: radius * 1.0,
+      height: radius * 0.7,
+    );
+    canvas.drawArc(frownRect, 3.5, 2.4, false, paint);
   }
 
-  void _drawMouth(Canvas canvas, Offset center, double radius, Paint paint) {
-    final mouthY = center.dy + radius * 0.3;
-    final mouthWidth = radius * 0.8;
-
-    switch (mood) {
-      case MoodType.happy:
-        // Upward smile arc
-        final rect = Rect.fromCenter(
-          center: Offset(center.dx, mouthY),
-          width: mouthWidth,
-          height: radius * 0.6,
-        );
-        canvas.drawArc(rect, 0.2, 2.74, false, paint);
-        break;
-
-      case MoodType.neutral:
-        // Flat mouth line
-        canvas.drawLine(
-          Offset(center.dx - mouthWidth / 2, mouthY),
-          Offset(center.dx + mouthWidth / 2, mouthY),
-          paint,
-        );
-        break;
-
-      case MoodType.sad:
-        // Downward frown arc
-        final rect = Rect.fromCenter(
-          center: Offset(center.dx, mouthY - radius * 0.2),
-          width: mouthWidth,
-          height: radius * 0.6,
-        );
-        canvas.drawArc(rect, 3.34, 2.74, false, paint);
-        break;
+  void _drawStar(Canvas canvas, Offset center, double size, Paint paint) {
+    final path = Path();
+    for (int i = 0; i < 5; i++) {
+      final angle = (i * 4 * math.pi / 5) - math.pi / 2;
+      final x = center.dx + size * math.cos(angle);
+      final y = center.dy + size * math.sin(angle);
+      if (i == 0) {
+        path.moveTo(x, y);
+      } else {
+        path.lineTo(x, y);
+      }
     }
-  }
-
-  void _drawEyebrows(Canvas canvas, Offset center, double radius, double eyeOffset, Paint paint) {
-    final browY = center.dy - radius * 0.5;
-    final browWidth = radius * 0.3;
-
-    switch (mood) {
-      case MoodType.happy:
-        // Relaxed eyebrows (slightly curved)
-        canvas.drawLine(
-          Offset(center.dx - eyeOffset - browWidth / 2, browY),
-          Offset(center.dx - eyeOffset + browWidth / 2, browY - radius * 0.05),
-          paint,
-        );
-        canvas.drawLine(
-          Offset(center.dx + eyeOffset - browWidth / 2, browY - radius * 0.05),
-          Offset(center.dx + eyeOffset + browWidth / 2, browY),
-          paint,
-        );
-        break;
-
-      case MoodType.neutral:
-        // Straight eyebrows
-        canvas.drawLine(
-          Offset(center.dx - eyeOffset - browWidth / 2, browY),
-          Offset(center.dx - eyeOffset + browWidth / 2, browY),
-          paint,
-        );
-        canvas.drawLine(
-          Offset(center.dx + eyeOffset - browWidth / 2, browY),
-          Offset(center.dx + eyeOffset + browWidth / 2, browY),
-          paint,
-        );
-        break;
-
-      case MoodType.sad:
-        // Angled eyebrows (downward)
-        canvas.drawLine(
-          Offset(center.dx - eyeOffset - browWidth / 2, browY + radius * 0.05),
-          Offset(center.dx - eyeOffset + browWidth / 2, browY),
-          paint,
-        );
-        canvas.drawLine(
-          Offset(center.dx + eyeOffset - browWidth / 2, browY),
-          Offset(center.dx + eyeOffset + browWidth / 2, browY + radius * 0.05),
-          paint,
-        );
-        break;
-    }
+    path.close();
+    canvas.drawPath(path, paint);
   }
 
   @override

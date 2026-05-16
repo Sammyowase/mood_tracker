@@ -55,24 +55,32 @@ class _MoodTimelineCardState extends State<MoodTimelineCard> {
         onTap: _handleTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
-          width: 140,
-          padding: const EdgeInsets.all(16),
+          transform: Matrix4.identity()
+            ..scale(_isHovered ? 1.05 : 1.0)
+            ..rotateZ(_isHovered ? -0.02 : 0),
+          width: 150,
+          padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
-            color: AppConstants.surfaceWhite,
-            borderRadius: BorderRadius.circular(16),
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                widget.entry.accentColor.withOpacity(0.15),
+                widget.entry.accentColor.withOpacity(0.05),
+              ],
+            ),
+            borderRadius: BorderRadius.circular(20),
             border: Border.all(
               color: _isHovered
                   ? widget.entry.accentColor
-                  : AppConstants.border,
-              width: 2,
+                  : widget.entry.accentColor.withOpacity(0.3),
+              width: _isHovered ? 3 : 2,
             ),
             boxShadow: [
               BoxShadow(
-                color: _isHovered
-                    ? widget.entry.accentColor.withOpacity(0.15)
-                    : Colors.black.withOpacity(0.05),
-                blurRadius: _isHovered ? 12 : 6,
-                offset: const Offset(0, 3),
+                color: widget.entry.accentColor.withOpacity(_isHovered ? 0.3 : 0.15),
+                blurRadius: _isHovered ? 16 : 8,
+                offset: Offset(0, _isHovered ? 6 : 3),
               ),
             ],
           ),
@@ -80,16 +88,25 @@ class _MoodTimelineCardState extends State<MoodTimelineCard> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 decoration: BoxDecoration(
-                  color: widget.entry.accentColor.withOpacity(0.1),
-                  borderRadius: BorderRadius.circular(8),
+                  gradient: LinearGradient(
+                    colors: [
+                      widget.entry.accentColor.withOpacity(0.3),
+                      widget.entry.accentColor.withOpacity(0.2),
+                    ],
+                  ),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: widget.entry.accentColor.withOpacity(0.5),
+                    width: 1.5,
+                  ),
                 ),
                 child: Text(
                   _formatDate(widget.entry.timestamp),
                   style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w500,
+                    fontSize: 11,
+                    fontWeight: FontWeight.bold,
                     color: widget.entry.accentColor,
                   ),
                 ),
