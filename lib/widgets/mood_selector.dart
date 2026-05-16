@@ -11,11 +11,12 @@ class MoodSelector extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final isWide = constraints.maxWidth > 600;
+        final isMobile = constraints.maxWidth < 600;
+        final spacing = isMobile ? 12.0 : 16.0;
         
         return Wrap(
-          spacing: 16,
-          runSpacing: 16,
+          spacing: spacing,
+          runSpacing: spacing,
           alignment: WrapAlignment.center,
           children: [
             MoodButton(

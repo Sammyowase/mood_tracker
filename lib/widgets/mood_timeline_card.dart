@@ -48,6 +48,12 @@ class _MoodTimelineCardState extends State<MoodTimelineCard> {
 
   @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    final isMobile = screenWidth < 600;
+    final cardWidth = isMobile ? 130.0 : 150.0;
+    final cardPadding = isMobile ? 16.0 : 20.0;
+    final faceSize = isMobile ? 50.0 : 60.0;
+    
     return MouseRegion(
       onEnter: (_) => setState(() => _isHovered = true),
       onExit: (_) => setState(() => _isHovered = false),
@@ -58,8 +64,8 @@ class _MoodTimelineCardState extends State<MoodTimelineCard> {
           transform: Matrix4.identity()
             ..scale(_isHovered ? 1.05 : 1.0)
             ..rotateZ(_isHovered ? -0.02 : 0),
-          width: 150,
-          padding: const EdgeInsets.all(20),
+          width: cardWidth,
+          padding: EdgeInsets.all(cardPadding),
           decoration: BoxDecoration(
             gradient: LinearGradient(
               begin: Alignment.topLeft,
@@ -88,7 +94,10 @@ class _MoodTimelineCardState extends State<MoodTimelineCard> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                padding: EdgeInsets.symmetric(
+                  horizontal: isMobile ? 10 : 12,
+                  vertical: isMobile ? 5 : 6,
+                ),
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
@@ -105,24 +114,24 @@ class _MoodTimelineCardState extends State<MoodTimelineCard> {
                 child: Text(
                   _formatDate(widget.entry.timestamp),
                   style: TextStyle(
-                    fontSize: 11,
+                    fontSize: isMobile ? 10 : 11,
                     fontWeight: FontWeight.bold,
                     color: widget.entry.accentColor,
                   ),
                 ),
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: isMobile ? 12 : 16),
               AnimatedMoodFace(
                 mood: widget.entry.mood,
                 color: widget.entry.accentColor,
-                size: 60,
+                size: faceSize,
                 animate: _animate,
               ),
-              const SizedBox(height: 12),
+              SizedBox(height: isMobile ? 10 : 12),
               Text(
                 widget.entry.moodName,
-                style: const TextStyle(
-                  fontSize: 14,
+                style: TextStyle(
+                  fontSize: isMobile ? 13 : 14,
                   fontWeight: FontWeight.w600,
                   color: AppConstants.textPrimary,
                 ),

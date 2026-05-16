@@ -25,15 +25,24 @@ class HomeScreen extends StatelessWidget {
         child: SafeArea(
           child: LayoutBuilder(
             builder: (context, constraints) {
-              final maxWidth = constraints.maxWidth > 1200 ? 1200.0 : constraints.maxWidth;
+              final isMobile = constraints.maxWidth < 600;
+              final isTablet = constraints.maxWidth >= 600 && constraints.maxWidth < 1024;
+              final isDesktop = constraints.maxWidth >= 1024;
+              
+              final maxWidth = isDesktop ? 1200.0 : constraints.maxWidth;
+              final horizontalPadding = isMobile ? 16.0 : (isTablet ? 32.0 : 48.0);
+              final verticalPadding = isMobile ? 24.0 : 48.0;
+              final titleSize = isMobile ? 28.0 : (isTablet ? 36.0 : 44.0);
+              final subtitleSize = isMobile ? 14.0 : 16.0;
+              final sectionTitleSize = isMobile ? 18.0 : 22.0;
               
               return Center(
                 child: SingleChildScrollView(
                   child: Container(
                     constraints: BoxConstraints(maxWidth: maxWidth),
                     padding: EdgeInsets.symmetric(
-                      horizontal: constraints.maxWidth > 600 ? 48 : 24,
-                      vertical: 48,
+                      horizontal: horizontalPadding,
+                      vertical: verticalPadding,
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.center,
@@ -44,22 +53,23 @@ class HomeScreen extends StatelessWidget {
                             Text(
                               AppConstants.appTitle,
                               style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                                fontSize: constraints.maxWidth > 600 ? 40 : 32,
+                                fontSize: titleSize,
+                                fontWeight: FontWeight.bold,
                               ),
                               textAlign: TextAlign.center,
                             ),
-                            const SizedBox(height: 8),
+                            SizedBox(height: isMobile ? 6 : 8),
                             Text(
                               AppConstants.appSubtitle,
                               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                fontSize: 16,
+                                fontSize: subtitleSize,
                               ),
                               textAlign: TextAlign.center,
                             ),
                           ],
                         ),
                         
-                        const SizedBox(height: 64),
+                        SizedBox(height: isMobile ? 40 : (isTablet ? 56 : 64)),
                         
                         // Mood Selector Section
                         Column(
@@ -67,17 +77,18 @@ class HomeScreen extends StatelessWidget {
                             Text(
                               'How are you feeling?',
                               style: TextStyle(
-                                fontSize: 20,
+                                fontSize: sectionTitleSize,
                                 fontWeight: FontWeight.w600,
                                 color: AppConstants.textPrimary,
                               ),
+                              textAlign: TextAlign.center,
                             ),
-                            const SizedBox(height: 24),
+                            SizedBox(height: isMobile ? 20 : 24),
                             const MoodSelector(),
                           ],
                         ),
                         
-                        const SizedBox(height: 80),
+                        SizedBox(height: isMobile ? 48 : (isTablet ? 64 : 80)),
                         
                         // Timeline Section
                         Column(
@@ -88,16 +99,17 @@ class HomeScreen extends StatelessWidget {
                               child: Text(
                                 'Your Mood History',
                                 style: TextStyle(
-                                  fontSize: 20,
+                                  fontSize: sectionTitleSize,
                                   fontWeight: FontWeight.w600,
                                   color: AppConstants.textPrimary,
                                 ),
                               ),
                             ),
-                            const SizedBox(height: 24),
+                            SizedBox(height: isMobile ? 16 : 24),
                             const MoodTimeline(),
                           ],
                         ),
+                        SizedBox(height: isMobile ? 24 : 32),
                       ],
                     ),
                   ),
