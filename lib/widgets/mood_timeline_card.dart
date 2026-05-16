@@ -62,31 +62,23 @@ class _MoodTimelineCardState extends State<MoodTimelineCard> {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           transform: Matrix4.identity()
-            ..scale(_isHovered ? 1.05 : 1.0)
-            ..rotateZ(_isHovered ? -0.02 : 0),
+            ..translate(0.0, _isHovered ? -4.0 : 0.0),
           width: cardWidth,
           padding: EdgeInsets.all(cardPadding),
           decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [
-                widget.entry.accentColor.withOpacity(0.15),
-                widget.entry.accentColor.withOpacity(0.05),
-              ],
-            ),
+            color: Colors.white.withOpacity(0.7),
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
               color: _isHovered
                   ? widget.entry.accentColor
-                  : widget.entry.accentColor.withOpacity(0.3),
-              width: _isHovered ? 3 : 2,
+                  : AppConstants.border.withOpacity(0.5),
+              width: 2,
             ),
             boxShadow: [
               BoxShadow(
-                color: widget.entry.accentColor.withOpacity(_isHovered ? 0.3 : 0.15),
-                blurRadius: _isHovered ? 16 : 8,
-                offset: Offset(0, _isHovered ? 6 : 3),
+                color: widget.entry.accentColor.withOpacity(_isHovered ? 0.2 : 0.08),
+                blurRadius: _isHovered ? 20 : 12,
+                offset: Offset(0, _isHovered ? 8 : 4),
               ),
             ],
           ),
@@ -99,23 +91,14 @@ class _MoodTimelineCardState extends State<MoodTimelineCard> {
                   vertical: isMobile ? 5 : 6,
                 ),
                 decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [
-                      widget.entry.accentColor.withOpacity(0.3),
-                      widget.entry.accentColor.withOpacity(0.2),
-                    ],
-                  ),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: widget.entry.accentColor.withOpacity(0.5),
-                    width: 1.5,
-                  ),
+                  color: widget.entry.accentColor.withOpacity(0.12),
+                  borderRadius: BorderRadius.circular(10),
                 ),
                 child: Text(
                   _formatDate(widget.entry.timestamp),
                   style: TextStyle(
                     fontSize: isMobile ? 10 : 11,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w600,
                     color: widget.entry.accentColor,
                   ),
                 ),

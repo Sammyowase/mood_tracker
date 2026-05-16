@@ -13,25 +13,20 @@ class MoodTimeline extends StatelessWidget {
       builder: (context, moodProvider, child) {
         if (moodProvider.moodHistory.isEmpty) {
           return Container(
-            padding: const EdgeInsets.all(32),
+            padding: const EdgeInsets.all(48),
             decoration: BoxDecoration(
-              color: AppConstants.surfaceWhite,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: AppConstants.border),
+              color: Colors.white.withOpacity(0.5),
+              borderRadius: BorderRadius.circular(24),
+              border: Border.all(color: AppConstants.border.withOpacity(0.5)),
             ),
             child: Column(
               children: [
-                Icon(
-                  Icons.timeline,
-                  size: 48,
-                  color: AppConstants.textSecondary.withOpacity(0.5),
-                ),
-                const SizedBox(height: 16),
                 Text(
                   'No mood entries yet',
                   style: TextStyle(
-                    fontSize: 16,
-                    color: AppConstants.textSecondary,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w600,
+                    color: AppConstants.textPrimary,
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -39,7 +34,7 @@ class MoodTimeline extends StatelessWidget {
                   'Select a mood above to start tracking',
                   style: TextStyle(
                     fontSize: 14,
-                    color: AppConstants.textSecondary.withOpacity(0.7),
+                    color: AppConstants.textSecondary,
                   ),
                 ),
               ],
