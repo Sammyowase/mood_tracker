@@ -60,4 +60,10 @@ class MoodProvider extends ChangeNotifier {
     _saveMoodHistory();
     notifyListeners();
   }
+
+  Future<void> clearAll() async {
+    _moodHistory.clear();
+    await _saveMoodHistory();
+    notifyListeners();
+  }
 }

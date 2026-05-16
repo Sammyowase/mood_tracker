@@ -42,22 +42,63 @@ class MoodTimeline extends StatelessWidget {
           );
         }
 
-        return SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: 8),
-          child: Row(
-            children: moodProvider.moodHistory.map((entry) {
-              return Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8),
-                child: MoodTimelineCard(
-                  entry: entry,
-                  onTap: () {},
-                ),
-              );
-            }).toList(),
-          ),
+        return Column(
+          children: [
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: Row(
+                children: moodProvider.moodHistory.map((entry) {
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    child: MoodTimelineCard(
+                      entry: entry,
+                      onTap: () {},
+                    ),
+                  );
+                }).toList(),
+              ),
+            ),
+            const SizedBox(height: 24),
+            TextButton(
+              onPressed: () => _showClearDialog(context),
+              style: TextButton.styleFrom(
+                foregroundColor: AppConstants.textSecondary,
+                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+              ),
+              child: const Text(
+                'Clear History',
+                style: TextStyle(fontSize: 14),
+              ),
+            ),
+          ],
         );
       },
+    );
+  }
+
+  void _showClearDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Clear History'),
+        content: const Text('Are you sure you want to clear all mood entries?'),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () {
+              context.read<MoodProvider>().clearAll();
+              Navigator.pop(context);
+            },
+            style: TextButton.styleFrom(foregroundColor: Colors.red),
+            child: const Text('Clear'),
+          ),
+        ],
+      ),
     );
   }
 }

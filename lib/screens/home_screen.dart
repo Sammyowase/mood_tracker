@@ -147,13 +147,18 @@ class HomeScreen extends StatelessWidget {
   Widget _buildTimelineSection(bool isMobile, bool isTablet) {
     return Column(
       children: [
-        Text(
-          'Your Mood History',
-          style: TextStyle(
-            fontSize: isMobile ? 20 : 24,
-            fontWeight: FontWeight.w600,
-            color: AppConstants.textPrimary,
-          ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              'Your Mood History',
+              style: TextStyle(
+                fontSize: isMobile ? 20 : 24,
+                fontWeight: FontWeight.w600,
+                color: AppConstants.textPrimary,
+              ),
+            ),
+          ],
         ),
         SizedBox(height: isMobile ? 20 : 28),
         const MoodTimeline(),
