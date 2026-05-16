@@ -46,3 +46,8 @@ app.*.map.json
 
 
 flow.txt
+
+# Project docs
+PROJECT_SUMMARY.md
+DEPLOYMENT.md
+flow.txt
